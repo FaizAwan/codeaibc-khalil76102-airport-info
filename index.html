@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pakistan Airport Info</title>
+<meta name="description" content="Directory and flight board for Pakistan's major airports.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">PK</span>
+      <span class="brand-name">Pakistan Airport Info</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#airports">Airports</a>
+      <a href="#board">Flight board</a>
+      <a href="#guide">Guide</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero container">
+    <h1>Every gate, runway and terminal, on one board.</h1>
+    <p>Live-style departures and arrivals for Pakistan's major airports, plus terminal, transport and contact details for each one.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#board">Open flight board</a>
+      <a class="btn btn-ghost" href="#airports">Browse airports</a>
+    </div>
+    <dl class="hero-stats">
+      <div><dt>Airports listed</dt><dd id="stat-airports">8</dd></div>
+      <div><dt>Flights on board</dt><dd id="stat-flights">0</dd></div>
+      <div><dt>Cities covered</dt><dd>8</dd></div>
+    </dl>
+  </section>
+
+  <section id="airports" class="container section">
+    <div class="section-head">
+      <h2>Airports</h2>
+      <label class="search-label" for="airport-search">Search by city, code or name
+        <input id="airport-search" type="search" placeholder="e.g. Karachi or KHI" autocomplete="off">
+      </label>
+    </div>
+    <div id="airport-grid" class="airport-grid"></div>
+    <p id="airport-empty" class="empty" hidden>No airports match that search.</p>
+  </section>
+
+  <section id="board" class="container section">
+    <div class="section-head">
+      <h2>Flight board</h2>
+      <div class="board-controls">
+        <div class="tabs" role="tablist" aria-label="Board type">
+          <button class="tab is-active" role="tab" aria-selected="true" data-mode="departures">Departures</button>
+          <button class="tab" role="tab" aria-selected="false" data-mode="arrivals">Arrivals</button>
+        </div>
+        <label class="search-label" for="board-filter">Filter board
+          <input id="board-filter" type="search" placeholder="Airline, city or flight no." autocomplete="off">
+        </label>
+      </div>
+    </div>
+    <div class="board" role="table" aria-label="Flight information board">
+      <div class="board-row board-head" role="row">
+        <span role="columnheader">Time</span>
+        <span role="columnheader">Flight</span>
+        <span role="columnheader">Route</span>
+        <span role="columnheader">Airline</span>
+        <span role="columnheader">Status</span>
+      </div>
+      <div id="board-body"></div>
+      <p id="board-empty" class="empty" hidden>No flights match that filter.</p>
+    </div>
+    <p class="note">Demo schedule data for learning — not a live feed.</p>
+  </section>
+
+  <section id="guide" class="container section">
+    <h2>Traveller guide</h2>
+    <div class="guide-grid">
+      <article class="guide-card">
+        <h3>Before you fly</h3>
+        <p>Reach the airport 2 hours before domestic and 3 hours before international departures. Keep your CNIC or passport handy for every checkpoint.</p>
+      </article>
+      <article class="guide-card">
+        <h3>Getting there</h3>
+        <p>Karachi, Lahore and Islamabad airports are linked by dedicated access roads and ride-hailing pickup zones just outside arrivals.</p>
+      </article>
+      <article class="guide-card">
+        <h3>Baggage rules</h3>
+        <p>Most domestic carriers allow 20 kg checked plus 7 kg cabin. Weigh bags at home — excess charges at the counter are steep.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Pakistan Airport Info — a student project. Flight data is demo data; confirm details with your airline.</p>
+  </div>
+</footer>
+
+<dialog id="airport-dialog" aria-labelledby="dialog-title">
+  <div id="dialog-content"></div>
+  <button id="dialog-close" class="btn btn-ghost dialog-close" type="button">Close</button>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
